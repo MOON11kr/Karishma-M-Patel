@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Things I've Learned About People | Karishma Patel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', 'Georgia', 'Playfair Display', serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Times New Roman', serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: opacity 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.5;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #ffffff;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            padding: 2rem;
+        }
+
+        .hero-label {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            font-family: 'Times New Roman', serif;
+            line-height: 1.2;
+        }
+
+        .hero-line {
+            width: 60px;
+            height: 1px;
+            background: #b20710;
+            margin: 2rem auto;
+        }
+
+        .hero-beliefs {
+            margin-top: 2rem;
+            text-align: left;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-belief {
+            font-size: 1rem;
+            color: #333;
+            margin: 0.8rem 0;
+            padding-left: 1rem;
+            border-left: 2px solid #b20710;
+        }
+
+        /* Archive Sections */
+        .archive-section {
+            scroll-margin-top: 80px;
+            padding: 5rem 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .archive-section:last-child {
+            border-bottom: none;
+        }
+
+        .volume-number {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: #b20710;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .volume-title {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .volume-year {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        /* External Links */
+        .external-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .external-link {
+            font-size: 0.7rem;
+            text-decoration: none;
+            color: #b20710;
+            border: 1px solid #eaeaea;
+            padding: 0.3rem 0.8rem;
+            transition: all 0.2s;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .external-link:hover {
+            background: #b20710;
+            color: white;
+            border-color: #b20710;
+        }
+
+        .volume-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .volume-text {
+            font-size: 1rem;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .volume-text p {
+            margin-bottom: 1rem;
+        }
+
+        .volume-quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #1a1a1a;
+            margin: 1.5rem 0;
+            padding-left: 1rem;
+            border-left: 3px solid #b20710;
+        }
+
+        .volume-lesson {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eaeaea;
+            font-weight: 500;
+            color: #b20710;
+        }
+
+        .volume-media {
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .volume-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Stat card */
+        .stat-card {
+            background: #fafaf8;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #eaeaea;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #b20710;
+            font-family: 'Times New Roman', serif;
+        }
+
+        /* Image Grid */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .image-grid img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .full-width-image {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .full-width-image img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .journey-image {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .journey-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .journey-caption {
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        /* Brand Logos */
+        .brands-section {
+            padding: 3rem 2rem;
+            background: #fafaf8;
+            border-top: 1px solid #eaeaea;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .brands-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .brand-item img {
+            max-height: 35px;
+            width: auto;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+
+        .brand-item img:hover {
+            opacity: 1;
+        }
+
+        /* Contact */
+        .contact-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .contact-section h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .contact-links a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-resume {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .footer {
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #999;
+            border-top: 1px solid #eaeaea;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .volume-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .volume-title {
+                font-size: 1.6rem;
+            }
+            .container {
+                padding: 0 1.5rem;
+            }
+            .image-grid {
+                gap: 0.8rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .volume-title {
+                font-size: 1.4rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+            .nav-links {
+                gap: 0.8rem;
+            }
+            .hero-belief {
+                font-size: 0.85rem;
+            }
+            .external-links {
+                gap: 0.6rem;
+            }
+            .external-link {
+                font-size: 0.6rem;
+                padding: 0.2rem 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo" onclick="scrollToSection(0); return false;" style="cursor: pointer;">THINGS I'VE LEARNED ABOUT PEOPLE</div>
+        <div class="nav-links">
+            <a onclick="scrollToSection(1); return false;">The Herith</a>
+            <a onclick="scrollToSection(2); return false;">VogueIn</a>
+            <a onclick="scrollToSection(3); return false;">Natural PB</a>
+            <a onclick="scrollToSection(4); return false;">SuperARX</a>
+            <a onclick="scrollToSection(5); return false;">Analytics</a>
+            <a onclick="scrollToSection(6); return false;">Archive</a>
+            <a onclick="scrollToSection(7); return false;">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero" id="hero">
+    <div class="hero-content">
+        <div class="hero-label">A COLLECTION OF OBSERVATIONS</div>
+        <h1>THINGS I'VE LEARNED ABOUT PEOPLE</h1>
+        <div class="hero-line"></div>
+        <div class="hero-beliefs">
+            <div class="hero-belief">People trust people before products.</div>
+            <div class="hero-belief">People buy identity before features.</div>
+            <div class="hero-belief">People join communities before brands.</div>
+        </div>
+        <div style="margin-top: 2rem; font-size: 0.8rem; color: #888;">
+            This portfolio is a collection of experiments that taught me why.
+        </div>
+    </div>
+</div>
+
+<!-- VOLUME 01: The Herith -->
+<div class="archive-section" id="volume1">
+    <div class="container">
+        <div class="volume-number">VOLUME 01 · WHERE THE JOURNEY BEGAN</div>
+        <div class="volume-title">The Herith</div>
+        <div class="volume-year">2021 · First Business · Tote Bags</div>
+        
+        <!-- No Instagram link for The Herith -->
+
+    
+        <div class="volume-content">
+            <div class="volume-text">
+                <p>Before I learned growth frameworks, I learned that <strong>people love buying from people they know.</strong></p>
+                <p>The Herith was a tote bag brand launched in my first year of university. No ads. No budget. Just Instagram posts and word of mouth.</p>
+                <div class="volume-quote">"Every order came from someone who knew someone who bought one."</div>
+                <p>I didn't know it then, but I was learning the first rule of human behavior: trust transfers through relationships faster than through any campaign.</p>
+                <div class="volume-lesson">Lesson learned: Trust scales faster than traffic.</div>
+            </div>
+            <div class="volume-media full-width-image">
+                <img src="herith.png" alt="The Herith tote bag" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=THE+HERITH'">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VOLUME 02: VogueIn -->
+<div class="archive-section" id="volume2" style="background: #fafaf8;">
+    <div class="container">
+        <div class="volume-number">VOLUME 02</div>
+        <div class="volume-title">VogueIn Your Life</div>
+        <div class="volume-year">2024 · Trust as Currency · Fashion Brand</div>
+        
+        <div class="external-links">
+            <a href="https://www.instagram.com/voguein_yourlife" target="_blank" class="external-link">📷 Instagram</a>
+        </div>
+        
+        <div class="volume-content">
+            <div class="volume-media">
+                <img src="voguein.png" alt="VogueIn Your Life" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=VOGUEIN'">
+            </div>
+            <div class="volume-text">
+                <p>Every customer asked the same question: <strong>"Who else has bought this?"</strong></p>
+                <p>VogueIn launched with zero ad spend. Zero paid influencers. Zero reputation.</p>
+                <p>I ran an experiment: 5 micro-influencer barter collaborations + referral loops + community outreach.</p>
+                <div class="volume-quote">"Trust isn't built by telling. It's built by showing people like them participating."</div>
+                <div class="stat-number" style="margin: 1rem 0;">120+ Orders</div>
+                <div class="stat-number" style="font-size: 1.5rem;">Zero Ad Spend</div>
+                <div style="margin-top: 0.5rem; color: #555;">60% online · 40% offline referrals</div>
+                <div class="volume-lesson">Lesson learned: When people see others like them buying, they stop hesitating.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VOLUME 03: Natural Peanut Butter -->
+<div class="archive-section" id="volume3">
+    <div class="container">
+        <div class="volume-number">VOLUME 03</div>
+        <div class="volume-title">Natural Peanut Butter</div>
+        <div class="volume-year">2025 · Identity Over Features · Health Food</div>
+        
+        <div class="external-links">
+            <a href="https://www.instagram.com/naturalpeanut_butter" target="_blank" class="external-link">📷 Instagram</a>
+        </div>
+        
+        <div class="volume-content">
+            <div class="volume-text">
+                <p>Athletes weren't buying peanut butter. <strong>They were buying performance identity.</strong></p>
+                <p>The brand was positioned as "healthy snack." But at powerlifting competitions, something else happened.</p>
+                <p>I reframed it: from snack to competition fuel. Sampled post-deadlift when hunger was highest. Partnered with athletes who actually compete.</p>
+                <div class="volume-quote">"People don't buy products. They buy who they want to become."</div>
+                <div class="stat-number" style="margin: 1rem 0;">3+ Events</div>
+                <div class="stat-number" style="font-size: 1.5rem;">100% Organic Growth</div>
+                <div class="volume-lesson">Lesson learned: When you sell identity, price becomes secondary.</div>
+            </div>
+            <div class="volume-media">
+                <img src="npb.png" alt="Natural Peanut Butter" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=NATURAL+PB'">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VOLUME 04: SuperARX Media -->
+<div class="archive-section" id="volume4" style="background: #fafaf8;">
+    <div class="container">
+        <div class="volume-number">VOLUME 04</div>
+        <div class="volume-title">SuperARX Media</div>
+        <div class="volume-year">2025-2026 · Communities Over Audiences · Creative Agency</div>
+                <div class="volume-content">
+            <div class="volume-media">
+                <img src="superarx.png" alt="VogueIn Your Life" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=VOGUEIN'">
+            </div>
+
+        <div class="external-links">
+            <a href="https://www.instagram.com/superarxmedia" target="_blank" class="external-link">📷 Instagram</a>
+            <a href="https://www.linkedin.com/company/superarx-media" target="_blank" class="external-link">🔗 LinkedIn</a>
+            <a href="https://superarxmedia.vercel.app" target="_blank" class="external-link">🌐 Website</a>
+        </div>
+        
+        <div class="volume-content">
+            <div class="volume-media">
+                <div class="stat-card">
+                    <div style="font-size: 2rem;">📈</div>
+                    <div class="stat-number" id="counterSuperARX">0</div>
+                    <div style="margin-bottom: 1rem;">LinkedIn followers · organic</div>
+                    <div class="stat-number" style="font-size: 1.8rem;">5 Clients</div>
+                    <div style="margin-bottom: 1rem;">in 4 months</div>
+                    <hr style="margin: 1rem 0; border-color: #eaeaea;">
+                    <div style="font-size: 0.8rem;">3 freelancers + 2 interns</div>
+                    <div style="font-size: 0.7rem; color: #888; margin-top: 0.5rem;">No paid followers. No bots. Just people.</div>
+                </div>
+            </div>
+            <div class="volume-text">
+                <p>Vanity metrics created zero business value. <strong>Relationships did.</strong></p>
+                <p>I stopped optimizing for likes and started building a contributor ecosystem. Freelancers. Interns. Shared ownership of outcomes.</p>
+                <div class="volume-quote">"Audiences watch. Communities participate."</div>
+                <p>From 0 to 428 organic LinkedIn followers. 5 client projects delivered end-to-end. Not because of a content calendar — because people wanted to be part of something.</p>
+                <div class="volume-lesson">Lesson learned: Build for the people who stay, not the ones who scroll.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VOLUME 05: Business Analytics Internship -->
+<div class="archive-section" id="volume5">
+    <div class="container">
+        <div class="volume-number">VOLUME 05</div>
+        <div class="volume-title">Asia Springs Industry</div>
+        <div class="volume-year">Feb 2026 – Apr 2026 · Business Analytics Intern · Haryana</div>
+        
+        <div class="volume-content">
+            <div class="volume-text">
+                <p><strong>Data doesn't lie. But it needs the right questions.</strong></p>
+                <p>At Asia Springs, I learned how structured data turns into business decisions.</p>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem; margin-bottom: 1rem;">
+                    <li>Developed business analytics dashboards using Power BI, SQL, Python, and Excel</li>
+                    <li>Automated reporting workflows, improving operational efficiency</li>
+                    <li>Conducted KPI monitoring, trend analysis, and business data interpretation</li>
+                    <li>Created visual reports and analytics summaries for leadership</li>
+                </ul>
+                <div class="volume-quote">"Analytics without context is just numbers. Context without analytics is just opinion."</div>
+                <div class="volume-lesson">Lesson learned: The best strategies blend human behavior with data.</div>
+            </div>
+            <div class="volume-media">
+                <div class="stat-card">
+                    <div class="stat-number">Power BI</div>
+                    <div style="margin: 0.5rem 0;">SQL · Python · Excel</div>
+                    <hr style="margin: 1rem 0; border-color: #eaeaea;">
+                    <div style="font-size: 0.8rem;">Automated workflows</div>
+                    <div style="font-size: 0.8rem;">KPI dashboards</div>
+                    <div style="font-size: 0.8rem;">Data-driven decisions</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- THE ARCHIVE -->
+<div class="archive-section" id="archive">
+    <div class="container">
+        <div class="volume-number">THE ARCHIVE</div>
+        <div class="volume-title">Behind the Strategy</div>
+        <div class="volume-year">Moments that shaped the perspective</div>
+        
+        <div class="image-grid" style="margin-bottom: 2rem;">
+            <div><img src="image1.jpeg" alt="Studio" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=1'"></div>
+            <div><img src="image2.jpeg" alt="Studio" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=2'"></div>
+            <div><img src="image3.jpeg" alt="Studio" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=3'"></div>
+            <div><img src="image4.jpeg" alt="Studio" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=4'"></div>
+        </div>
+
+        <div style="max-width: 350px; margin: 2rem auto;">
+            <img src="event working.jpeg" alt="Event work" style="width: 100%; aspect-ratio: 1/1; object-fit: cover;" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=EVENT+WORK'">
+            <p style="text-align: center; font-size: 0.7rem; color: #888; margin-top: 0.5rem;">LIVE EVENT ACTIVATION</p>
+        </div>
+
+        <div style="margin: 2rem 0; text-align: center; max-width: 500px; margin-left: auto; margin-right: auto;">
+            <p style="font-size: 0.9rem; color: #555; font-style: italic;">"Events taught me something social media never could: attention is easy, participation is hard."</p>
+        </div>
+
+        <div class="image-grid" style="max-width: 500px; margin: 2rem auto;">
+            <div><img src="wedding graphics 1.jpeg" alt="Wedding graphic" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=WEDDING+1'"></div>
+            <div><img src="wedding graphics 2.jpeg" alt="Wedding graphic" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=WEDDING+2'"></div>
+        </div>
+
+        <div style="margin: 2rem 0; text-align: center; max-width: 500px; margin-left: auto; margin-right: auto;">
+            <p style="font-size: 0.9rem; color: #555; font-style: italic;">"Design isn't decoration. Design is behavior."</p>
+        </div>
+
+        <div class="image-grid">
+            <div><img src="image5.jpeg" alt="Studio" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=5'"></div>
+            <div><img src="image6.jpeg" alt="Studio" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=6'"></div>
+            <div><img src="image7.jpeg" alt="Studio" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=7'"></div>
+            <div><img src="image8.jpeg" alt="Studio" onerror="this.src='https://placehold.co/400x400/f0f0f0/999?text=8'"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Brand Logos -->
+<div class="brands-section">
+    <div class="brands-grid">
+        <div class="brand-item"><img src="voguelogo.png" alt="VogueIn" onerror="this.style.display='none'"></div>
+        <div class="brand-item"><img src="npblogo.png" alt="Natural PB" onerror="this.style.display='none'"></div>
+        <div class="brand-item"><img src="superarxlogo.png" alt="SuperARX" onerror="this.style.display='none'"></div>
+        <div class="brand-item"><img src="cafelogo.png" alt="WoodMug" onerror="this.style.display='none'"></div>
+        <div class="brand-item"><img src="theherithlogo.png" alt="The Herith" onerror="this.style.display='none'"></div>
+    </div>
+</div>
+
+<!-- Contact -->
+<div class="contact-section" id="contact">
+    <h2>Let's build something people care about.</h2>
+    <div class="contact-links">
+        <a href="mailto:karishmapatel.work@gmail.com">karishmapatel.work@gmail.com</a>
+        <a href="https://www.linkedin.com/in/karishma-m-patel-737633202/" target="_blank">LinkedIn</a>
+        <span>Rajasthan, India · +91-9680227330</span>
+    </div>
+    <a href="Karishma_M_Patel_Resume.pdf" download class="btn-resume">
+        DOWNLOAD RESUME (PDF)
+    </a>
+</div>
+
+<div class="footer">
+    <p>THINGS I'VE LEARNED ABOUT PEOPLE · 2021 — 2026</p>
+    <p style="margin-top: 0.5rem;">A collection of experiments in human behavior and growth</p>
+</div>
+
+<script>
+    function scrollToSection(index) {
+        const sections = ['hero', 'volume1', 'volume2', 'volume3', 'volume4', 'volume5', 'archive', 'contact'];
+        const element = document.getElementById(sections[index]);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    window.scrollToSection = scrollToSection;
+
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.style.background = 'rgba(255,255,255,0.98)';
+        } else {
+            navbar.style.background = 'rgba(255,255,255,0.98)';
+        }
+    });
+
+    const counterElement = document.getElementById('counterSuperARX');
+    if (counterElement) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    let count = 0;
+                    const target = 428;
+                    const interval = setInterval(() => {
+                        count += 12;
+                        if (count >= target) {
+                            counterElement.innerText = target;
+                            clearInterval(interval);
+                        } else {
+                            counterElement.innerText = count;
+                        }
+                    }, 25);
+                    observer.disconnect();
+                }
+            });
+        });
+        observer.observe(counterElement);
+    }
+</script>
+
+</body>
+</html>
